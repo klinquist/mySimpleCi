@@ -96,10 +96,18 @@ mysimpleci --status
 mySimpleCi - Simple CI/CD tool for GitHub repos with PM2
 
 Usage:
-  mysimpleci              Run the daemon (monitors repos and restarts PM2 processes)
-  mysimpleci --configure  Open the configuration UI
-  mysimpleci --status     Show current status of all apps
-  mysimpleci --help       Show this help message
+  mysimpleci                  Run the daemon (monitors repos and restarts PM2 processes)
+  mysimpleci --configure      Open the configuration UI
+  mysimpleci --status         Show current status of all apps
+
+Process Management:
+  mysimpleci logs [app]       Show PM2 logs (all apps or specific app)
+  mysimpleci start <app>      Start an app
+  mysimpleci stop <app>       Stop an app
+  mysimpleci restart <app>    Restart an app
+
+Other:
+  mysimpleci --help           Show this help message
 
 Configuration is stored in ~/.mySimpleCi/
 ```
