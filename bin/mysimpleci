@@ -1,0 +1,37 @@
+#!/usr/bin/env node
+
+// Wrapper script for global installation
+// Uses bun if available (native JSX support), otherwise tsx from package dependencies
+
+import { spawn, execSync } from 'child_process';
+import { existsSync } from 'fs';
+import { fileURLToPath } from 'url';
+import { dirname, join } from 'path';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const cliPath = join(__dirname, 'cli.js');
+const tsxPath = join(__dirname, '..', 'node_modules', '.bin', 'tsx');
+
+function isBunAvailable() {
+  try {
+    execSync('which bun', { stdio: 'pipe' });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const args = process.argv.slice(2);
+let proc;
+
+if (isBunAvailable()) {
+  proc = spawn('bun', [cliPath, ...args], { stdio: 'inherit' });
+} else if (existsSync(tsxPath)) {
+  proc = spawn(tsxPath, [cliPath, ...args], { stdio: 'inherit' });
+} else {
+  console.error('Error: Could not find bun or tsx to run mySimpleCi');
+  console.error('Please install bun (https://bun.sh) or ensure tsx is in node_modules');
+  process.exit(1);
+}
+
+proc.on('close', (code) => process.exit(code || 0));
